@@ -1,0 +1,1 @@
+{"dependencies":{"@capacitor/core":"^7.0.0","@capacitor/ios":"^7.0.0"},"description":"Musculation App - general fitness and strength, in Moroccan Darija","devDependencies":{"@capacitor/cli":"^7.0.0"},"name":"musculation-app","scripts":{"sync":"npx cap sync ios"},"version":"1.0.0"}
