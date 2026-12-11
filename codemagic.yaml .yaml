@@ -1,0 +1,23 @@
+# Codemagic (cloud build, no Mac needed) - iOS IPA build for Musculation App
+# 1. Upload this whole folder to a GitHub repo.
+# 2. In Codemagic, add the repo, choose iOS workflow below.
+# 3. Set up code signing in Codemagic: App Store Connect API key + iOS distribution certificate.
+#    (Needs a paid Apple Developer account, $99/year.)
+# 4. Run the build. The .ipa appears in Artifacts.
+workflows:
+  ios-ipa:
+    name: iOS IPA
+    environment:
+      xcode: latest
+      node: 20
+    scripts:
+      - npm install
+      - npx cap add ios || true
+      - npx cap sync ios
+      - name: Build IPA
+        script: |
+          xcode-project build-ipa \
+            --workspace ios/App/App.xcworkspace \
+            --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
